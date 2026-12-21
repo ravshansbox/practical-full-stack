@@ -77,7 +77,7 @@ export const AuthContextProvider: FC<PropsWithChildren> = ({ children }) => {
     }
   };
 
-  const login = async (credentials: Credentials) => {};
+  const login = async (_credentials: Credentials) => {};
 
   const logout = async () => {
     if (!state.tokenId) return;

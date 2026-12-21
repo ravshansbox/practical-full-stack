@@ -1,6 +1,7 @@
 {
   "name": "@cloudretail/api",
   "private": true,
+  "packageManager": "pnpm@12.30.1",
   "types": "./src/types.ts",
   "scripts": {
     "build": "babel --extensions .js,.ts --ignore node_modules --out-dir dist .",

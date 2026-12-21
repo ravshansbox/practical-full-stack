@@ -1,21 +1,22 @@
 {
   "name": "cloudretail",
   "private": true,
+  "packageManager": "pnpm@12.30.1",
   "workspaces": [
     "apps/*"
   ],
   "scripts": {
-    "api:docker:compose:up": "npm -w apps/api run docker:compose:up",
-    "api:lint": "npm -w apps/api run lint",
-    "api:prisma:generate": "npm -w apps/api run prisma:generate",
-    "api:prisma:studio": "npm -w apps/api run prisma:studio",
-    "api:start": "npm -w apps/api run start",
+    "api:docker:compose:up": "pnpm --filter @cloudretail/api run docker:compose:up",
+    "api:lint": "pnpm --filter @cloudretail/api run lint",
+    "api:prisma:generate": "pnpm --filter @cloudretail/api run prisma:generate",
+    "api:prisma:studio": "pnpm --filter @cloudretail/api run prisma:studio",
+    "api:start": "pnpm --filter @cloudretail/api run start",
     "format": "prettier --write .",
     "lint": "npm-run-all -p api:lint ui:lint",
     "prepare": "husky",
     "start": "npm-run-all -p api:start ui:start",
-    "ui:lint": "npm -w apps/ui run lint",
-    "ui:start": "npm -w apps/ui run start"
+    "ui:lint": "pnpm --filter @cloudretail/ui run lint",
+    "ui:start": "pnpm --filter @cloudretail/ui run start"
   },
   "devDependencies": {
     "husky": "^9.0.10",

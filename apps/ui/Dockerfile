@@ -1,9 +1,10 @@
 FROM node:20-alpine AS build
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm install
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable
+RUN pnpm install
 COPY . ./
-RUN npm run build
+RUN pnpm run build
 RUN find ./dist -type f | xargs gzip -k
 
 FROM nginx:1-alpine
