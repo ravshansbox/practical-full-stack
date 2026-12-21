@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cp pnpm-lock.yaml apps/api
+      - run: cp pnpm-lock.yaml pnpm-workspace.yaml apps/api
       - run: docker login -u ${{github.repository_owner}} -p ${{secrets.GITHUB_TOKEN}} ghcr.io
       - run: docker build -t ${{env.IMAGE}}:api apps/api
       - run: docker push ${{env.IMAGE}}:api
